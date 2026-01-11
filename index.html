@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Element Generator</title>
+    <style>
+        * {
+            margin: 0; 
+            padding: 0;
+            box-sizing: border-box; /* Ensures padding doesn't increase the total width of elements */
+        }
+        
+        /* Main layout and background */
+        body {
+            font-family: 'Courier New', monospace; 
+            font-size: 32px; 
+            min-height: 100vh; /* Ensures body takes at least the full height of the viewport */
+            display: flex; /* Uses Flexbox for layout */
+            flex-direction: column; /* Stacks items vertically (top to bottom) */
+            align-items: center; 
+            justify-content: center; 
+            gap: 30px; 
+            padding: 40px; 
+            background: linear-gradient(135deg, #1e1e2e, #2a2a3e); /* Dark gradient background */
+            color: #ffffff; 
+        }
+        
+        /* HEADER STYLE: The glass box at the top */
+        header {
+            text-align: center; 
+            background: rgba(255,255,255,0.1); 
+            padding: 20px 40px; 
+            border-radius: 15px; 
+            backdrop-filter: blur(10px); /* Blurs the background behind the header (Glass effect) */
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3); /* Adds a shadow for depth */
+        }
+        
+        /* INPUT GROUP: Container for text input and radio buttons */
+        .input-group {
+            display: flex; 
+            flex-direction: column; /* Stacks children vertically */
+            gap: 20px; /* Adds 20px space between input, radios, and button */
+            width: 100%; 
+            max-width: 600px; 
+        }
+        
+        /* TEXT INPUT STYLING */
+        input[type="text"] {
+            padding: 20px; /* Adds space inside the text box */
+            border: none; /* Removes default border */
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1); 
+            color: inherit; 
+            font-family: inherit; 
+            font-size: inherit; 
+            text-align: center; 
+            backdrop-filter: blur(10px);
+        }
+        
+        /* PLACEHOLDER TEXT STYLING */
+        input[type="text"]::placeholder {
+            color: rgba(255,255,255,0.6); /* Makes placeholder text semi-transparent white */
+        }
+        
+        /* RADIO BUTTON GRID CONTAINER */
+        .radio-group {
+            display: grid; /* Uses CSS Grid layout */
+            grid-template-columns: 1fr 1fr; /* Creates 2 equal columns */
+            gap: 15px; 
+            padding: 20px; 
+            background: rgba(255,255,255,0.05); 
+            border-radius: 12px;
+            backdrop-filter: blur(10px); 
+        }
+        
+        /* INDIVIDUAL RADIO OPTION */
+        .radio-option {
+            display: flex;
+            align-items: center; 
+            gap: 12px; 
+            padding: 15px; /* Clickable area padding */
+            background: rgba(255,255,255,0.08); 
+            border-radius: 8px; 
+            cursor: pointer; /* Shows hand cursor on hover */
+            transition: all 0.3s ease; /* Smooth transition for changes */
+        }
+        
+        /* Styling the actual radio circle */
+        .radio-option input[type="radio"] {
+            width: 24px;
+            height: 24px; 
+            accent-color: #ff6b6b; /* Changes selection color to pink/red */
+            transform: scale(1.2); /* Makes the circle slightly bigger */
+        }
+        
+        /* SUBMIT BUTTON STYLING */
+        button {
+            padding: 20px 40px; 
+            font-family: inherit; 
+            font-size: inherit; 
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4); /* Red to Blue gradient */
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            cursor: pointer; /* Hand cursor */
+            transition: all 0.3s ease; /* Smooth hover animation */
+            box-shadow: 0 8px 25px rgba(255,107,107,0.4); /* Glowing shadow */
+        }
+        
+        /* BUTTON HOVER EFFECT */
+        button:hover {
+            transform: translateY(-3px); /* Moves button up slightly */
+            box-shadow: 0 12px 35px rgba(255,107,107,0.6); /* Intensifies shadow */
+        }
+        
+        /* RESPONSIVE DESIGN FOR MOBILE */
+        @media (max-width: 600px) {
+            .radio-group {
+                grid-template-columns: 1fr; /* Stacks radio buttons in 1 column on phones */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌟 Fantasy Element Generator 🌟</h1>
+    </header>
+    
+    <form id="elementForm" action="result.html" method="GET">
+        <div class="input-group">
+            <input type="text" name="phrase" placeholder="Enter your phrase here..." required>
+            
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="element" value="fire" required>
+                    <span>🔥 Fire</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="element" value="water">
+                    <span>💧 Water</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="element" value="earth">
+                    <span>🗿 Earth</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="element" value="air">
+                    <span>💨 Air</span>
+                </label>
+            </div>
+            
+            <button type="submit"> Summon Element </button>
+        </div>
+    </form>
+</body>
+</html>

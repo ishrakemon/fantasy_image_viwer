@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Element Summoned!</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            font-size: 32px; 
+            min-height: 100vh; /* Full screen height */
+            padding: 40px; /* Outer spacing */
+            color: #000000 !important; 
+            transition: background 0.8s ease; /* Smooth fade when background changes */
+        }
+
+        /* CORNER IMAGE */
+        #cornerImg {
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            width: 140px; 
+            height: 140px; 
+            border-radius: 50%; /* Makes it circular */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6); /* Shadow effect */
+            transition: transform 0.6s ease; /* Smooth rotation animation */
+            z-index: 1000; /* Ensures it stays on top of other elements */
+        }
+
+        /* MAIN CONTENT CONTAINER */
+        .content {
+            max-width: 900px; 
+            margin: 0 auto; /* Centers container horizontally */
+            text-align: center; 
+            position: relative; /* Relative positioning for child elements */
+            z-index: 10; /* Z-index above background */
+        }
+
+        /* GLASS BOX STYLE For text areas */
+        .glass-box {
+            margin: 50px 0; /* Vertical spacing */
+            padding: 40px; /* Inner spacing */
+            background: rgba(255, 255, 255, 0.4); /* Semi-transparent white background */
+            border-radius: 24px; 
+            backdrop-filter: blur(16px); /* Blurs background behind box */
+            border: 1px solid rgba(255, 255, 255, 0.12); /* Subtle white border */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35); 
+            color: #000000 !important; 
+        }
+
+        /* MAIN RESULT IMAGE */
+        .main-image {
+            width: 50vw; /* Width is 50% of viewport width */
+            max-width: 720px; 
+            height: auto; 
+            border-radius: 24px; 
+            box-shadow: 0 25px 70px rgba(0,0,0,0.5); /* Shadow effect */
+            margin: 50px auto; /* Centered with vertical margin */
+            display: block; /* Block display to allow margins */
+        }
+
+        /* 'BACK TO GENERATOR */
+        .back-link { 
+            display: inline-block;
+            margin-top: 60px; /* Spacing from top */
+            padding: 18px 40px; /* Clickable area */
+            color: #000000 !important; 
+            text-decoration: none; /* Removes underline */
+            border-radius: 16px; /* Rounded corners */
+            font-size: 28px; /* Font size */
+            background: rgba(255, 255, 255, 0.4); /* Glass background */
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+        }
+        
+        /* Ensure visited links stay black */
+        .back-link:visited, .back-link:active, a {
+            color: #000000 !important;
+        }
+
+        /* BACKGROUND GRADIENT CLASSES */
+        .fire-bg  { background: linear-gradient(135deg, #4b0000, #ff2d00, #8b0000); } 
+        .water-bg { background: linear-gradient(135deg, #0d1b4a, #1e40af, #60a5fa); } 
+        .earth-bg { background: linear-gradient(135deg, #1e3a1e, #4a704a, #8b7355); } 
+        .air-bg   { background: linear-gradient(135deg, #a1ceec, #8fb7cc, #7dafd1); } 
+    </style>
+</head>
+<body class="fire-bg">
+    <img id="cornerImg" src="image/yinyang.png" alt="Yin Yang">
+
+    <div class="content">
+        <div class="glass-box" id="phraseDisplay"></div>
+        <div class="glass-box" id="elementDisplay"></div>
+        
+        <img id="mainImage" class="main-image" src="" alt="Element">
+ 
+        <a href="index.html" target="_blank" class="back-link">⟳ Back to Generator</a>
+    </div>
+
+    <script>
+        // 1. GET DATA FROM URL
+        const params = new URLSearchParams(window.location.search);
+        
+        // Get 'phrase', or use default text if empty. .trim() removes spaces, .replace() removes quotes
+        const phrase = (params.get('phrase') || 'No phrase entered').trim().replace(/['"]+/g, '');
+        
+        // Get 'element', default to 'fire' if missing
+        const element = params.get('element') || 'fire';
+
+        // Simple object to map element names to their Emoji text
+        const emojis = { fire: '🔥 Fire', water: '💧 Water', earth: '🗿 Earth', air: '💨 Air' };
+
+        // 3. APPLY STYLES & TEXT
+        document.body.className = element + '-bg';      
+        document.getElementById('phraseDisplay').textContent = `"${phrase}"`;  
+        document.getElementById('elementDisplay').innerHTML = `Element: ${emojis[element]}`;
+
+        // 4. SET RANDOM IMAGE
+        const randomNum = Math.floor(Math.random() * 3) + 1; 
+        
+        // Build the image path dynamically (e.g., "image/fire1.png")
+        // Note: Using backticks for template literals
+        document.getElementById('mainImage').src = `image/${element}${randomNum}.png`;
+
+        // Rotate the Yin Yang image based on phrase length
+        document.getElementById('cornerImg').style.transform = `rotate(${phrase.length * 10}deg)`;
+    </script>
+</body>
+</html>
